@@ -6,7 +6,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/auth/"],
+        // Pages that carry `noindex` stay crawlable so Google can read the tag.
+        disallow: ["/api/"],
       },
     ],
     sitemap: "https://teaserflix.vercel.app/sitemap.xml",
