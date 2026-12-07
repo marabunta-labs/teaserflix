@@ -151,7 +151,7 @@ export default function RootLayout({
           {children}
         </ClientProviders>
         <Analytics />
-        <CookieConsent privacyHref="/privacy" lang="es" />
+        <CookieConsent privacyHref="/privacy" lang="es" placement="top" />
       </body>
     </html>
   );

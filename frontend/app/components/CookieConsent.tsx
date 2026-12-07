@@ -112,9 +112,12 @@ const buttonStyle: React.CSSProperties = {
 export default function CookieConsent({
   privacyHref = "/privacy",
   lang,
+  placement = "bottom",
 }: {
   privacyHref?: string;
   lang?: "es" | "en";
+  /** "top" when the page keeps its main call to action at the bottom of the screen. */
+  placement?: "top" | "bottom";
 }) {
   const choice = useSyncExternalStore(subscribe, readChoice, () => "ssr");
   const [reopened, setReopened] = useState(false);
@@ -158,7 +161,13 @@ gtag('js',new Date());gtag('config','${GA_ID}');`}
         </>
       )}
       {showBanner && (
-        <div role="dialog" aria-label={t.label} aria-live="polite" style={barStyle}>
+        <div
+          role="dialog"
+          aria-label={t.label}
+          aria-live="polite"
+          data-cookie-banner=""
+          style={placement === "top" ? { ...barStyle, bottom: "auto", top: 12 } : barStyle}
+        >
           <p style={{ margin: 0, flex: "1 1 260px" }}>
             {t.message}{" "}
             <a href={privacyHref} style={{ color: "inherit", textDecoration: "underline" }}>
