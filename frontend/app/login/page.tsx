@@ -218,6 +218,8 @@ export default function LoginPage() {
           <a href="/terms" className="hover:text-zinc-500 transition">Terms &amp; Conditions</a>
           {" · "}
           <a href="/privacy" className="hover:text-zinc-500 transition">Privacy Policy</a>
+          {" · "}
+          <a href="/como-funciona" className="hover:text-zinc-500 transition">Cómo funciona</a>
         </p>
       </div>
     </div>

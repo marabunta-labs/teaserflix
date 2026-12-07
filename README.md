@@ -94,6 +94,9 @@ TeaserFlix lets you scroll through movie trailers one at a time and decide insta
 - Low Power Mode resilience (external pause syncs state; single tap resumes)
 
 
+### Analytics
+Google Analytics 4 only loads after the visitor accepts the cookie banner. Set `NEXT_PUBLIC_GA_ID` (e.g. in Vercel) to enable it; without it the banner and GA stay off. The privacy policy lives at `/privacy`.
+
 ## License
 
 MIT © 2026 [Marabunta Labs](https://marabunta-labs.vercel.app/)

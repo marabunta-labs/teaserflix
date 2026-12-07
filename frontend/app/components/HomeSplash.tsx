@@ -12,8 +12,10 @@ export function HomeSplash() {
         <img src="/logo.gif" alt="" width={800} height={450} className="w-32 h-auto" />
         <h1 className="mt-3 text-xl font-black uppercase tracking-tighter text-white">
           Teaser<span className="text-red-600">flix</span>
+          <span className="block mt-1 text-sm font-normal normal-case tracking-normal text-zinc-300">
+            Descubre películas deslizando tráilers
+          </span>
         </h1>
-        <p className="mt-1 text-sm text-zinc-300">Descubre películas deslizando tráilers</p>
       </div>
 
       <div

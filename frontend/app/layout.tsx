@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ClientProviders } from "@/app/components/ClientProviders";
 import { Analytics } from "@vercel/analytics/next"
+import CookieConsent from "@/app/components/CookieConsent";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,11 +23,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "TeaserFlix — Swipe Movie Trailers & Discover Films",
+    default: "TeaserFlix: descubre películas deslizando tráilers",
     template: "%s | TeaserFlix",
   },
   description:
-    "TikTok for movies. Swipe through infinite trailers, save your watchlist, and get personalized recommendations. Descubre tu próxima película favorita en segundos.",
+    "TeaserFlix es el TikTok de las películas: desliza tráilers sin parar, filtra por género o plataforma, guarda tu lista y recibe recomendaciones. Gratis.",
   keywords: [
     // TikTok-style movie discovery
     "tiktok for movies",
@@ -95,27 +96,27 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    alternateLocale: ["es_ES"],
+    locale: "es_ES",
+    alternateLocale: ["en_US"],
     url: "https://teaserflix.vercel.app",
     siteName: "TeaserFlix",
-    title: "TeaserFlix — TikTok for Movies",
+    title: "TeaserFlix: el TikTok de las películas",
     description:
-      "Swipe through infinite trailers, save your watchlist, and get personalized movie recommendations. · Descubre tu próxima película favorita deslizando tráilers.",
+      "Descubre tu próxima película favorita deslizando tráilers. Filtra por género o plataforma y guarda tu lista. · Swipe movie trailers and save your watchlist.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "TeaserFlix — Swipe movie trailers",
+        alt: "TeaserFlix: descubre películas deslizando tráilers",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TeaserFlix — TikTok for Movies",
+    title: "TeaserFlix: el TikTok de las películas",
     description:
-      "Swipe trailers. Discover films. Save your watchlist. · Desliza tráilers. Descubre películas.",
+      "Desliza tráilers y descubre películas. Guarda tu lista. · Swipe trailers. Discover films.",
     images: ["/og-image.png"],
     creator: "@marabunta_labs",
   },
@@ -150,6 +151,7 @@ export default function RootLayout({
           {children}
         </ClientProviders>
         <Analytics />
+        <CookieConsent privacyHref="/privacy" lang="es" />
       </body>
     </html>
   );
