@@ -1,0 +1,14 @@
+# TeaserFlix
+
+> TeaserFlix es el TikTok de las películas: desliza tráilers sin parar, filtra por género o plataforma, guarda tu lista y recibe recomendaciones. Gratis.
+
+## Pages
+- [TeaserFlix: descubre películas deslizando tráilers](https://teaserflix.vercel.app/): TeaserFlix es el TikTok de las películas: desliza tráilers sin parar, filtra por género o plataforma, guarda tu lista y recibe recomendaciones. Gratis.
+- [Cómo funciona: descubre películas con tráilers](https://teaserflix.vercel.app/como-funciona): Qué es TeaserFlix, cómo usarlo paso a paso, qué puedes hacer con él y respuestas a las preguntas frecuentes. Tráilers de películas para deslizar, gratis.
+
+## About
+- [Marabunta Labs](https://marabunta-labs.vercel.app/): the lab that builds TeaserFlix and other free tools.
+
+## Optional
+- [Terms & Conditions](https://teaserflix.vercel.app/terms): TeaserFlix Terms and Conditions of Use
+- [Política de privacidad y cookies](https://teaserflix.vercel.app/privacy): Qué datos trata TeaserFlix (cuenta, «me gusta», lista, preferencias), qué servicios de terceros usa y cómo gestionar el consentimiento de Google Analytics.
