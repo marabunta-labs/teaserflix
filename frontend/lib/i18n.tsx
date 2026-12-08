@@ -23,6 +23,8 @@ const en = {
     loading: "Loading…",
     notFound: "Could not load information.",
     cancel: "Cancel",
+    kofi: "☕ Buy me a coffee",
+    kofiLabel: "Support this project with a tip on Ko-fi",
   },
   feed: {
     loading: "Loading movies…",
@@ -186,6 +188,8 @@ const es: typeof en = {
     loading: "Cargando…",
     notFound: "No se pudo cargar la información.",
     cancel: "Cancelar",
+    kofi: "☕ Invítame a un café",
+    kofiLabel: "Apoya este proyecto con una propina en Ko-fi",
   },
   feed: {
     loading: "Cargando cartelera…",

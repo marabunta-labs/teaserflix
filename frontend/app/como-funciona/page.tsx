@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
 import CookieSettingsButton from "@/app/components/CookieSettingsButton";
+import KofiLink from "@/app/components/KofiLink";
 import { HUB_URL, OG_IMAGE, SITE_NAME } from "@/lib/seo";
 
 const title = "Cómo funciona: descubre películas con tráilers";
@@ -187,6 +188,9 @@ export default function HowItWorksPage() {
             <CookieSettingsButton className="ml-3 underline underline-offset-2 hover:text-zinc-400 transition">
               Gestionar cookies
             </CookieSettingsButton>
+          </p>
+          <p>
+            <KofiLink className="underline underline-offset-2 hover:text-zinc-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-zinc-300 transition" />
           </p>
           <p>
             Hecho por{" "}

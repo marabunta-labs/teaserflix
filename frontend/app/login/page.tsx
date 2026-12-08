@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import { useTranslation } from "@/lib/i18n";
+import KofiLink from "@/app/components/KofiLink";
 
 // Map Supabase English error messages to localised strings
 const AUTH_ERRORS: Record<string, { es: string; en: string }> = {
@@ -220,6 +221,9 @@ export default function LoginPage() {
           <a href="/privacy" className="hover:text-zinc-500 transition">Privacy Policy</a>
           {" · "}
           <a href="/como-funciona" className="hover:text-zinc-500 transition">Cómo funciona</a>
+        </p>
+        <p className="text-zinc-600 text-xs">
+          <KofiLink className="underline underline-offset-2 hover:text-zinc-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-zinc-300 transition" />
         </p>
       </div>
     </div>
