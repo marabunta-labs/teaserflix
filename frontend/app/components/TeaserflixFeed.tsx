@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useRef, useCallback, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import { track } from "@/lib/posthog";
 import type { User } from "@supabase/supabase-js";
 import {
   Heart,
@@ -955,6 +956,7 @@ function TrailerCard({
         <button
           onClick={(e) => {
             e.stopPropagation();
+            track("trailer_shared", { movie_id: movie.id });
             const url = `${window.location.origin}/?play=${movie.id}`;
             if (navigator.share) {
               navigator.share({ title: movie.title, url }).catch(() => {});
@@ -1372,6 +1374,7 @@ export default function TeaserflixFeed({ splash }: { splash?: ReactNode }) {
   const handleBecomeActive = useCallback((index: number) => {
     activeIndexRef.current = index;
     setActiveIndex(index);
+    track("trailer_viewed", { position: index });
   }, []);
 
   const handleInteraction = useCallback(
@@ -1398,6 +1401,7 @@ export default function TeaserflixFeed({ splash }: { splash?: ReactNode }) {
           if (user) supabase.from("likes").delete().eq("user_id", user.id).eq("movie_id", movieId).then(() => {});
         } else {
           next.add(movieId);
+          track("trailer_liked", { movie_id: movieId });
           if (user) {
             supabase.from("likes").upsert({ user_id: user.id, movie_id: movieId }, { onConflict: "user_id,movie_id" }).then(() => {});
             supabase.from("interactions").update({ is_interested: true }).eq("user_id", user.id).eq("movie_id", movieId).then(() => {});
@@ -1423,6 +1427,7 @@ export default function TeaserflixFeed({ splash }: { splash?: ReactNode }) {
             return prev;
           }
           next.add(movieId);
+          track("watchlist_added", { movie_id: movieId });
           supabase.from("watchlist").upsert({ user_id: user.id, movie_id: movieId }, { onConflict: "user_id,movie_id" }).then(() => {});
           supabase.from("interactions").update({ is_interested: true }).eq("user_id", user.id).eq("movie_id", movieId).then(() => {});
           recommenderRef.current?.recordInteraction({ movie_id: movieId, genre_ids: genreIds, watch_time: 0, is_fast_scroll: false, is_full_watch: false, is_interested: true });
@@ -1504,6 +1509,7 @@ export default function TeaserflixFeed({ splash }: { splash?: ReactNode }) {
 
   // Silently remove a movie from the feed when its TrailerCard detects no trailer
   const handleNoTrailer = useCallback((movieId: number) => {
+    track("trailer_unavailable", { movie_id: movieId });
     setMovies((prev) => prev.filter((m) => m.id !== movieId));
   }, []);
 

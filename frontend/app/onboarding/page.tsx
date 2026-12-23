@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { track } from "@/lib/posthog";
 import { supabase } from "@/lib/supabase";
 import { motion, AnimatePresence } from "framer-motion";
 import { GENRES, PLATFORMS } from "@/lib/tmdb";
@@ -63,6 +64,7 @@ export default function OnboardingPage() {
       });
 
       if (!error) {
+        track("onboarding_completed", { genres: selectedGenres.length, platforms: selectedPlatforms.length });
         router.push("/");
       } else {
         console.error("[Onboarding] Save error:", error);

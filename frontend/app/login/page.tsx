@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { track } from "@/lib/posthog";
 import Image from "next/image";
 import { supabase } from "@/lib/supabase";
 import { useTranslation } from "@/lib/i18n";
@@ -73,6 +74,7 @@ export default function LoginPage() {
       if (error) {
         setError(translateAuthError(error.message, locale));
       } else {
+        track("signup_submitted");
         setMessage(t.login.successMessage);
       }
       setLoading(false);
